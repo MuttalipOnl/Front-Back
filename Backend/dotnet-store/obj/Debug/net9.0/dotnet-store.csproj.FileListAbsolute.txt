@@ -219,3 +219,8 @@ C:\Users\Muttalip\Desktop\Kurs\Backend\dotnet-store\obj\Debug\net9.0\compressed\
 C:\Users\Muttalip\Desktop\Kurs\Backend\dotnet-store\obj\Debug\net9.0\compressed\t7hgfmq9h6-f6guyl0605.gz
 C:\Users\Muttalip\Desktop\Kurs\Backend\dotnet-store\obj\Debug\net9.0\compressed\stxxyg6xyu-25pe3la75i.gz
 C:\Users\Muttalip\Desktop\Kurs\Backend\dotnet-store\obj\Debug\net9.0\compressed\gejvkwke1r-i5dw1y35ah.gz
+C:\Users\Muttalip\Desktop\Kurs\Backend\dotnet-store\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\Muttalip\Desktop\Kurs\Backend\dotnet-store\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\Muttalip\Desktop\Kurs\Backend\dotnet-store\bin\Debug\net9.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\Muttalip\Desktop\Kurs\Backend\dotnet-store\bin\Debug\net9.0\Microsoft.Extensions.Identity.Core.dll
+C:\Users\Muttalip\Desktop\Kurs\Backend\dotnet-store\bin\Debug\net9.0\Microsoft.Extensions.Identity.Stores.dll
