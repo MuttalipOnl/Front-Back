@@ -14,7 +14,7 @@ builder.Services.AddDbContext<DataContext>(options =>
     options.UseSqlite(connectionString);
 });
 
-builder.Services.AddIdentity<IdentityUser, IdentityRole>().AddEntityFrameworkStores<DataContext>();
+builder.Services.AddIdentity<AppUser, AppRole>().AddEntityFrameworkStores<DataContext>();
 
 builder.Services.Configure<IdentityOptions>(options =>
 {
@@ -25,7 +25,7 @@ builder.Services.Configure<IdentityOptions>(options =>
     options.Password.RequireDigit = false;
 
     options.User.RequireUniqueEmail = true;
-    options.User.AllowedUserNameCharacters = "abcdefghijklmnopqrstuvwxyz0123456789";
+    // options.User.AllowedUserNameCharacters = "abcdefghijklmnopqrstuvwxyz0123456789";
 });
 
 var app = builder.Build();

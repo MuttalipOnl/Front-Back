@@ -8,8 +8,8 @@ namespace dotnet_store.Controllers;
 
 public class AccountController : Controller
 {
-    private UserManager<IdentityUser> _userManager;
-    public AccountController(UserManager<IdentityUser> userManager)
+    private UserManager<AppUser> _userManager;
+    public AccountController(UserManager<AppUser> userManager)
     {
         _userManager = userManager;
     }
@@ -22,7 +22,7 @@ public class AccountController : Controller
     {
         if (ModelState.IsValid)
         {
-           var user =  new IdentityUser { UserName= model.Username, Email=model.Email};
+           var user =  new AppUser { UserName= model.Email, Email=model.Email, AdSoyad = model.AdSoyad };
            var result = await _userManager.CreateAsync(user, model.Password);
 
             if (result.Succeeded)

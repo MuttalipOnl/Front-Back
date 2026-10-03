@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace dotnet_store.Models;
 
-public class DataContext : IdentityDbContext<IdentityUser>
+public class DataContext : IdentityDbContext<AppUser, AppRole, int>
 {
     // Yapıcı metotlar (constructor methods)
     public DataContext(DbContextOptions<DataContext> options) : base(options)
