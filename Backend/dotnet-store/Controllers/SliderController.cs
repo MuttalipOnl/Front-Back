@@ -157,7 +157,7 @@ public ActionResult Edit(int id)
             _context.Sliderlar.Remove(entity);
             _context.SaveChanges();
 
-            TempData["Mesaj"] = $"{entity.Baslik} isimli slider silindi";
+            TempData["Mesaj"] = $"{entity.Baslik} isimli slider  silindi";
 
             
         }

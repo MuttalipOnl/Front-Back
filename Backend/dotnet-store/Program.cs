@@ -26,6 +26,17 @@ builder.Services.Configure<IdentityOptions>(options =>
 
     options.User.RequireUniqueEmail = true;
     // options.User.AllowedUserNameCharacters = "abcdefghijklmnopqrstuvwxyz0123456789";
+
+    options.Lockout.MaxFailedAccessAttempts = 5; // 5 yanlış girişte hesap kitlenecek
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(3); //5 dk bekleme süresi
+});
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login"; // Giriş yapılmadığında yönlendirilecek sayfa.
+options.AccessDeniedPath = "/Account/AccessDenied"; // Yetki yoksa yönlendirilecek sayfa.
+options.ExpireTimeSpan = TimeSpan.FromDays(30); // Oturum çerezi 30 gün sonra sona erer.
+options.SlidingExpiration = true; // Kullanım artınca süre otomatik uzatılır.
 });
 
 var app = builder.Build();
@@ -34,14 +45,14 @@ var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseRouting();
-
-app.UseAuthorization();
+app.UseAuthentication(); //kimlik doğrulama
+app.UseAuthorization(); // Yetkilendirme
 
 // app.MapStaticAssets();
 app.UseStaticFiles();
