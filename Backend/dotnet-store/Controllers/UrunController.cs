@@ -1,11 +1,13 @@
 using System.Threading.Tasks;
 using dotnet_store.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace dotnet_store.Controllers;
 
+[Authorize(Roles = "Admin")]
 public class UrunController : Controller
 {
 
@@ -14,7 +16,7 @@ public class UrunController : Controller
     {
         _context = context;
     }    
-        public ActionResult Index(int? kategori)
+    public ActionResult Index(int? kategori)
     {
         var query = _context.Urunler.AsQueryable();
         if(kategori != null)
@@ -38,6 +40,7 @@ public class UrunController : Controller
         return View(urunler); ;
     }
 
+    [AllowAnonymous]
     public ActionResult List(string url, string q)
     {
         var query = _context.Urunler.Where(i => i.Aktif);

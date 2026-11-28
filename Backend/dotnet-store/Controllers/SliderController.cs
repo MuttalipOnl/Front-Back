@@ -1,7 +1,10 @@
 using dotnet_store.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace dotnet_store.Controllers;
+
+[Authorize(Roles = "Admin")]
 
 public class SliderController:Controller
 {
@@ -23,7 +26,6 @@ public class SliderController:Controller
             Resim = i.Resim
         }).ToList());
     }
-
 
 
     [HttpGet]

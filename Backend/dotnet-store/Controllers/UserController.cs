@@ -1,12 +1,13 @@
 using System.Threading.Tasks;
 using dotnet_store.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace dotnet_store.Controllers;
 
-
+[Authorize(Roles = "Admin")]
 public class UserController : Controller
 {
     private UserManager<AppUser> _userManager;
@@ -48,6 +49,7 @@ public class UserController : Controller
         }
         return View(model);
     }
+    [HttpGet]
     public async Task<ActionResult> Edit(int id)
     {
         var user = await _userManager.FindByIdAsync(id.ToString());
@@ -68,6 +70,7 @@ public class UserController : Controller
         );
     }
 
+    [HttpPost]
     public async Task<ActionResult> Edit(int id, UserEditModel model)
     {
         if (ModelState.IsValid)

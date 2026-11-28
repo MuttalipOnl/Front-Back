@@ -26,8 +26,17 @@ public class AccountController : Controller
     {
         if (ModelState.IsValid)
         {
-            var user = new AppUser { UserName = model.Email, Email = model.Email, AdSoyad = model.AdSoyad };
-            var result = await _userManager.CreateAsync(user, model.Password);
+            var user = new AppUser 
+            { 
+            UserName = model.Email, 
+            Email = model.Email, 
+            AdSoyad = model.AdSoyad 
+            };
+            
+            var result = await _userManager.CreateAsync(
+                user, 
+                model.Password
+                );
 
             if (result.Succeeded)
             {
@@ -97,6 +106,7 @@ public class AccountController : Controller
         return View(model);
     }
 
+    [Authorize]
     public async Task<ActionResult> LogOut()
     {
         await _signInManager.SignOutAsync();
@@ -105,6 +115,11 @@ public class AccountController : Controller
 
     [Authorize]
     public ActionResult Settings()
+    {
+        return View();
+    }
+
+    public ActionResult AccessDenied()
     {
         return View();
     }

@@ -9,7 +9,8 @@ using Microsoft.EntityFrameworkCore.Storage;
 namespace dotnet_store.Controllers;
 
 
-[Authorize] // Login olmadan herhangi bir Actioana gidemez
+[Authorize(Roles = "Admin")]
+ // Login olmadan herhangi bir Actioana gidemez
 public class RoleController : Controller
 {
     private RoleManager<AppRole> _roleManager;
